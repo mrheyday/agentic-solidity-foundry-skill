@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "foundry-solidity",
+  "owner": "tenequm",
+  "repo": "claude-plugins",
+  "path": "skills/foundry-solidity",
+  "branch": "main",
+  "sha": "3aee330f70ea958373f3efc632c72b9ee56105bf",
+  "source": "manual"
+}

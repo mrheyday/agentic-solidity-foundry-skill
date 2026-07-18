@@ -1,0 +1,36 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.36"
+optimizer = true
+optimizer_runs = 200
+# transient storage (bool transient) needs cancun+; bump to "osaka" for clz/EIP-7939,
+# or "amsterdam" only on chains that have activated it. Pin it — don't rely on the default.
+evm_version = "cancun"
+gas_reports = ["*"]
+
+[fuzz]
+runs = 256
+
+[invariant]
+runs = 256
+depth = 128
+fail_on_revert = false
+
+[profile.ci]
+fuzz.runs = 5000
+invariant.runs = 1000
+invariant.depth = 256
+
+[lint]
+# The guard is intentionally a named modifier used once (teaching pattern); the
+# ETH-transfer lints are suppressed inline at the call site with justification.
+# CI lints production sources: `forge lint src` (test bound()-casts are exact).
+exclude_lints = ["modifier-used-only-once", "unwrapped-modifier-logic"]
+
+[fmt]
+line_length = 120
+tab_width = 4
